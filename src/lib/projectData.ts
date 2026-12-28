@@ -1,3 +1,5 @@
+import { withBasePath } from "@/lib/paths";
+
 export interface ConstructionStage {
   id: string;
   index: string;
@@ -19,7 +21,7 @@ export const CONSTRUCTION_STAGES: ConstructionStage[] = [
     headline: "كل مشروع عظيم يبدأ بفكرة.",
     description: "من مساحة فارغة تبدأ أولى خطوات الحلم.",
     window: [0.0, 0.0, 0.095, 0.12],
-    fallbackImage: "/images/construction-start.jpg",
+    fallbackImage: withBasePath("/images/construction-start.jpg"),
   },
   {
     id: "stage-foundation",
@@ -29,7 +31,7 @@ export const CONSTRUCTION_STAGES: ConstructionStage[] = [
     headline: "البداية من أساس قوي.",
     description: "نخطط بدقة ونجهز الأرض لاستقبال المستقبل.",
     window: [0.125, 0.15, 0.225, 0.255],
-    fallbackImage: "/images/construction-start.jpg",
+    fallbackImage: withBasePath("/images/construction-start.jpg"),
   },
   {
     id: "stage-structure",
@@ -39,7 +41,7 @@ export const CONSTRUCTION_STAGES: ConstructionStage[] = [
     headline: "نرسم ملامح المستقبل.",
     description: "تبدأ الأعمدة والهيكل الإنشائي في الظهور.",
     window: [0.265, 0.3, 0.405, 0.435],
-    fallbackImage: "/images/stage-structure.jpg",
+    fallbackImage: withBasePath("/images/stage-structure.jpg"),
   },
   {
     id: "stage-rise",
@@ -49,7 +51,7 @@ export const CONSTRUCTION_STAGES: ConstructionStage[] = [
     headline: "رؤية ترتفع طابقًا بعد طابق.",
     description: "كل مرحلة تقربنا خطوة من الصورة التي تخيلناها.",
     window: [0.455, 0.5, 0.605, 0.635],
-    fallbackImage: "/images/stage-structure.jpg",
+    fallbackImage: withBasePath("/images/stage-structure.jpg"),
   },
   {
     id: "stage-details",
@@ -59,7 +61,7 @@ export const CONSTRUCTION_STAGES: ConstructionStage[] = [
     headline: "التفاصيل تصنع الاختلاف.",
     description: "واجهات عصرية وتفاصيل معمارية تعكس الجودة.",
     window: [0.655, 0.7, 0.805, 0.835],
-    fallbackImage: "/images/stage-facade.jpg",
+    fallbackImage: withBasePath("/images/stage-facade.jpg"),
   },
   {
     id: "stage-completion",
@@ -69,7 +71,7 @@ export const CONSTRUCTION_STAGES: ConstructionStage[] = [
     headline: "الحلم أصبح حقيقة.",
     description: "تكتمل ملامح المشروع وتظهر هويته المعمارية.",
     window: [0.855, 0.895, 0.935, 0.955],
-    fallbackImage: "/images/construction-end.jpg",
+    fallbackImage: withBasePath("/images/construction-end.jpg"),
   },
   {
     id: "stage-future",
@@ -79,7 +81,7 @@ export const CONSTRUCTION_STAGES: ConstructionStage[] = [
     headline: "هنا يبدأ المستقبل.",
     description: "مشروع يجسد رؤية طموحة ويصنع قيمة تدوم.",
     window: [0.962, 0.982, 1.0, 1.0],
-    fallbackImage: "/images/construction-end.jpg",
+    fallbackImage: withBasePath("/images/construction-end.jpg"),
   },
 ];
 
@@ -174,7 +176,7 @@ export interface GalleryItem {
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: "twilight",
-    src: "/images/tower-twilight.jpg",
+    src: withBasePath("/images/tower-twilight.jpg"),
     title: "الإطلالة المسائية للبرج",
     category: "الواجهة الخارجية",
     caption: "توازن الضوء الذهبي الدافئ مع زرقة السماء المسائية على واجهة البرج المكتملة.",
@@ -182,7 +184,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "facade-detail",
-    src: "/images/facade-detail.jpg",
+    src: withBasePath("/images/facade-detail.jpg"),
     title: "تفاصيل الكسوة والبرونز",
     category: "الهندسة المعمارية",
     caption: "إيقاع عمودي دقيق للزجاج العاكس والزعانف المعدنية بلون الشمبانيا البرونزي.",
@@ -190,7 +192,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "lobby",
-    src: "/images/lobby-interior.jpg",
+    src: withBasePath("/images/lobby-interior.jpg"),
     title: "البهو الرئيسي المزدوج",
     category: "التصميم الداخلي",
     caption: "رخام الترافرتين وخشب الجوز وإطلالة بانورامية مباشرة على الجادة الحضرية.",
@@ -198,7 +200,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "terrace",
-    src: "/images/sky-terrace.jpg",
+    src: withBasePath("/images/sky-terrace.jpg"),
     title: "الشرفة البانورامية",
     category: "تجربة السكن",
     caption: "مساحة استرخاء علوية مع مظلة برونزية ومسطح مائي عاكس وقت الغروب.",
@@ -206,7 +208,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "construction-facade",
-    src: "/images/stage-facade.jpg",
+    src: withBasePath("/images/stage-facade.jpg"),
     title: "تقدّم أعمال الواجهات",
     category: "توثيق البناء",
     caption: "لحظة تركيب الألواح الزجاجية وظهور الهوية المعمارية للمبنى وسط المدينة.",
@@ -214,7 +216,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "construction-structure",
-    src: "/images/stage-structure.jpg",
+    src: withBasePath("/images/stage-structure.jpg"),
     title: "اكتمال الهيكل الإنشائي",
     category: "توثيق البناء",
     caption: "صعود الطوابق الخرسانية والفولاذية بدقة هندسية متناهية.",

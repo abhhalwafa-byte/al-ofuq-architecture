@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { CONSTRUCTION_STAGES } from "@/lib/projectData";
 import { getGsap } from "@/lib/gsapClient";
 import { useConstructionVideo } from "@/hooks/useConstructionVideo";
+import { withBasePath } from "@/lib/paths";
 
 export default function ConstructionJourney() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -36,7 +37,7 @@ export default function ConstructionJourney() {
     hasError,
     seekToProgress,
   } = useConstructionVideo({
-    src: "/videos/construction.mp4",
+    src: withBasePath("/videos/construction.mp4"),
     enabled: !reducedMotion,
   });
 
@@ -282,7 +283,7 @@ export default function ConstructionJourney() {
       <div className="absolute inset-0 bg-[#070b14]">
         {/* Persistent poster layer prevents any flash before the first decoded video frame */}
         <img
-          src="/images/construction-start.jpg"
+          src={withBasePath("/images/construction-start.jpg")}
           alt=""
           aria-hidden="true"
           className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-500 ${
@@ -294,7 +295,7 @@ export default function ConstructionJourney() {
           <video
             ref={videoRef}
             src={videoSrc || undefined}
-            poster="/images/construction-start.jpg"
+            poster={withBasePath("/images/construction-start.jpg")}
             muted
             playsInline
             preload="auto"

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans_Arabic, Amiri } from "next/font/google";
+import { withBasePath } from "@/lib/paths";
 import "./globals.css";
 
 const ibmPlexArabic = IBM_Plex_Sans_Arabic({
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
     title: "أُفق | كل مشروع عظيم يبدأ بفكرة",
     description:
       "اكتشف رحلة بناء برج أُفق عبر تجربة تفاعلية سينمائية متزامنة مع حركة التمرير.",
-    images: ["/images/tower-twilight.jpg"],
+    images: [withBasePath("/images/tower-twilight.jpg")],
     locale: "ar_EG",
     type: "website",
   },

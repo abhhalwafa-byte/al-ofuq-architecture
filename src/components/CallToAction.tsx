@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowUpLeft } from "lucide-react";
+import { withBasePath } from "@/lib/paths";
 
 interface CallToActionProps {
   onOpenInquiry: () => void;
@@ -15,7 +16,7 @@ export default function CallToAction({ onOpenInquiry }: CallToActionProps) {
       {/* Full-bleed atmospheric backdrop */}
       <div className="absolute inset-0 overflow-hidden">
         <img
-          src="/images/sky-terrace.jpg"
+          src={withBasePath("/images/sky-terrace.jpg")}
           alt="الشرفة البانورامية في برج أُفق وقت الغروب"
           loading="lazy"
           className="h-full w-full object-cover object-center brightness-[0.42] contrast-[1.05]"

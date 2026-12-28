@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { ArrowUpLeft } from "lucide-react";
 import { PROJECT_METRICS } from "@/lib/projectData";
 import { getGsap } from "@/lib/gsapClient";
+import { withBasePath } from "@/lib/paths";
 
 interface ProjectOverviewProps {
   onOpenInquiry: () => void;
@@ -102,7 +103,7 @@ export default function ProjectOverview({ onOpenInquiry }: ProjectOverviewProps)
           <div className="aspect-[16/9] w-full overflow-hidden">
             <img
               ref={imageRef}
-              src="/images/tower-twilight.jpg"
+              src={withBasePath("/images/tower-twilight.jpg")}
               alt="برج أُفق مكتملًا في ساعة الغسق مع إضاءة ذهبية دافئة للبهو الرئيسي"
               loading="lazy"
               className="gpu-layer h-full w-full object-cover object-center"

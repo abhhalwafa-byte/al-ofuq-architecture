@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { ChevronDown } from "lucide-react";
 import { getGsap } from "@/lib/gsapClient";
+import { withBasePath } from "@/lib/paths";
 
 export default function HeroSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -81,7 +82,7 @@ export default function HeroSection() {
       <div className="absolute inset-0 overflow-hidden">
         <img
           ref={bgRef}
-          src="/images/construction-start.jpg"
+          src={withBasePath("/images/construction-start.jpg")}
           alt="موقع البناء الفارغ لبداية مشروع برج أُفق"
           fetchPriority="high"
           className="gpu-layer h-full w-full scale-[1.01] object-cover object-center brightness-[0.82] contrast-[1.06]"
