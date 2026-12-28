@@ -1,26 +1,118 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-obsidian: #070b14;
+  --bg-midnight: #0c1220;
+  --bg-charcoal: #111827;
+  --bg-elevated: #151d2e;
+  --text-ivory: #f6f4ef;
+  --text-silver: #a8b1c0;
+  --text-muted: #768196;
+  --gold-light: #e7d1a1;
+  --gold: #d4b26c;
+  --gold-deep: #9f7e3f;
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hairline-gold: rgba(212, 178, 108, 0.22);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-obsidian: var(--bg-obsidian);
+  --color-midnight: var(--bg-midnight);
+  --color-charcoal: var(--bg-charcoal);
+  --color-elevated: var(--bg-elevated);
+  --color-ivory: var(--text-ivory);
+  --color-silver: var(--text-silver);
+  --color-muted: var(--text-muted);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-deep: var(--gold-deep);
+  --font-sans: var(--font-arabic), "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-display: var(--font-display), "Amiri", Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--bg-obsidian);
+  color: var(--text-ivory);
+  direction: rtl;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-obsidian);
+  color: var(--text-ivory);
+  font-family: var(--font-arabic), "IBM Plex Sans Arabic", system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+/* Subtle metallic scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070b14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 178, 108, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 178, 108, 0.5);
+}
+
+/* Hero subtle scroll indicator line animation */
+@keyframes scroll-line {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(115%);
+    opacity: 0;
+  }
+}
+
+.animate-scroll-line {
+  animation: scroll-line 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* Architectural subtle film vignette */
+.cinema-vignette {
+  background:
+    radial-gradient(ellipse 90% 80% at 50% 45%, transparent 32%, rgba(7, 11, 20, 0.72) 100%),
+    linear-gradient(180deg, rgba(7, 11, 20, 0.62) 0%, rgba(7, 11, 20, 0.14) 26%, rgba(7, 11, 20, 0.18) 60%, rgba(7, 11, 20, 0.92) 100%);
+}
+
+/* Focused readable scrim behind construction storytelling text (RTL bottom-right) */
+.story-scrim {
+  background:
+    linear-gradient(0deg, rgba(7, 11, 20, 0.92) 0%, rgba(7, 11, 20, 0.58) 32%, rgba(7, 11, 20, 0.12) 62%, rgba(7, 11, 20, 0.48) 100%),
+    linear-gradient(270deg, rgba(7, 11, 20, 0.72) 0%, rgba(7, 11, 20, 0.32) 45%, rgba(7, 11, 20, 0) 78%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-scroll-line {
+    animation: none;
+    transform: translateY(0);
+    opacity: 0.7;
+  }
+}
+
+/* Force GPU layer promotion for video and parallax frames to prevent flicker */
+.gpu-layer {
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  will-change: transform, opacity;
 }
